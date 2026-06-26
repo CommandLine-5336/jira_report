@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests json boto3 discord_webhook
+      - run: pip install requests boto3 discord_webhook
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:

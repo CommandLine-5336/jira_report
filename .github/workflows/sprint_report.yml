@@ -1,4 +1,4 @@
-name: Daily Sprint Report
+name: Daily Sprint Report from Jira
 
 on:
   schedule:

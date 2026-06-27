@@ -5,8 +5,8 @@ import boto3
 from discord_webhook import DiscordWebhook
 import os
 
-JIRA_EMAIL      = os.environ["JIRA_EMAIL"]
-JIRA_API_TOKEN  = os.environ["JIRA_API_TOKEN"]
+JIRA_EMAIL = os.environ["JIRA_EMAIL"]
+JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
 url = "https://klimukhmaksim.atlassian.net/rest/agile/1.0/sprint/338/issue"
@@ -22,13 +22,13 @@ issues = response.json().get("issues", [])
 
 tickets = [
     {
-        "key":                  i["key"],
-        "summary":              i["fields"].get("summary"),
-        "description":          bool(i["fields"].get("description")),
-        "assignee":             bool(i["fields"].get("assignee")),
-        "status":               i["fields"].get("status", {}).get("name"),
-        "acceptance_criteria":  bool(i["fields"].get("customfield_10312")),
-        "story_points":         i["fields"].get("customfield_10016"),
+        "key": i["key"],
+        "summary": i["fields"].get("summary"),
+        "description": bool(i["fields"].get("description")),
+        "assignee": bool(i["fields"].get("assignee")),
+        "status": i["fields"].get("status", {}).get("name"),
+        "acceptance_criteria": bool(i["fields"].get("customfield_10312")),
+        "story_points": i["fields"].get("customfield_10016"),
     }
     for i in issues
 ]
@@ -47,7 +47,7 @@ Write your response as a Discord message, start with the overall score, then lis
 Here are the sprint tickets:
 {json.dumps(tickets, ensure_ascii=False, indent=2)}"""
 
-client  = boto3.client("bedrock-runtime", region_name="us-east-1")
+client = boto3.client("bedrock-runtime", region_name="us-east-1")
 response = client.invoke_model(
     modelId="amazon.nova-lite-v1:0",
     contentType="application/json",

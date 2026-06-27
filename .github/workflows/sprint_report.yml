@@ -28,6 +28,8 @@ jobs:
           role-session-name: github-actions-${{ github.run_id }}
           aws-region: us-east-1
 
+      - run: aws sts get-caller-identity
+
       - run: python jira_aws.py
         env:
           JIRA_EMAIL:      ${{ secrets.JIRA_EMAIL }}

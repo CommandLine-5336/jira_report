@@ -5,6 +5,10 @@ on:
     - cron: "50 6 * * 1-5"
   workflow_dispatch:
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   report:
     runs-on: ubuntu-latest

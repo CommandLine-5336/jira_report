@@ -1,5 +1,4 @@
 import requests
-from pandas.conftest import any_signed_int_ea_dtype
 from requests.auth import HTTPBasicAuth
 import json
 import boto3

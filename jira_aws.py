@@ -22,12 +22,12 @@ issues = response.json().get("issues", [])
 tickets = [
     {
         "key": i["key"],
-        "summary": i["fields"].get("summary"),
-        "description": bool(i["fields"].get("description")),
-        "assignee": bool(i["fields"].get("assignee")),
-        "status": i["fields"].get("status", {}).get("name"),
-        "acceptance_criteria": bool(i["fields"].get("customfield_10312")),
-        "story_points": i["fields"].get("customfield_10016"),
+        # "summary": i["fields"].get("summary"),
+        # "description": bool(i["fields"].get("description")),
+        # "assignee": bool(i["fields"].get("assignee")),
+        # "status": i["fields"].get("status", {}).get("name"),
+        # "acceptance_criteria": bool(i["fields"].get("customfield_10312")),
+        # "story_points": i["fields"].get("customfield_10016"),
     }
     for i in issues
 ]

@@ -6,7 +6,6 @@ from discord_webhook import DiscordWebhook
 import os
 
 jira_email = os.environ["JIRA_EMAIL"]
-# jira_email = "bozhenaolijnyk01@gmail.com"
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 

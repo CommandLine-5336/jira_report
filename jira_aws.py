@@ -17,7 +17,6 @@ headers = {"Accept": "application/json"}
 
 response = requests.get(url,headers = headers,auth = auth,)
 response.raise_for_status()
-print(response.json())
 issues = response.json().get("issues", [])
 
 tickets = [
@@ -32,6 +31,8 @@ tickets = [
     }
     for i in issues
 ]
+
+print(tickets)
 
 # REPORT_SYSTEM_PROMPT = f"""Given a list of Jira issues, write a report about sprint and give an overall score to situation with tickets.
 # Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.

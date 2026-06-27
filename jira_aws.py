@@ -3,12 +3,15 @@ from requests.auth import HTTPBasicAuth
 import json
 import boto3
 from discord_webhook import DiscordWebhook
+import os
 
-from . import config
+JIRA_EMAIL      = os.environ["JIRA_EMAIL"]
+JIRA_API_TOKEN  = os.environ["JIRA_API_TOKEN"]
+DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
 url = "https://klimukhmaksim.atlassian.net/rest/agile/1.0/sprint/338/issue"
 
-auth = HTTPBasicAuth(config.JIRA_EMAIL, config.JIRA_API_TOKEN)
+auth = HTTPBasicAuth(JIRA_EMAIL, JIRA_API_TOKEN)
 
 headers = {"Accept": "application/json"}
 
@@ -57,5 +60,5 @@ response = client.invoke_model(
 )
 report = json.loads(response["body"].read())["content"][0]["text"]
 
-webhook = DiscordWebhook(url=config.DISCORD_WEBHOOK, content=report)
+webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=report)
 webhook.execute()

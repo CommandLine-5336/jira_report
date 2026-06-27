@@ -61,5 +61,5 @@ print(tickets)
 # )
 # report = json.loads(response["body"].read())["content"][0]["text"]
 #
-webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=tickets)
+webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content="tickets")
 webhook.execute()

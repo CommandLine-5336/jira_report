@@ -9,7 +9,7 @@ jira_email = os.environ["JIRA_EMAIL"]
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
-url = "https://klimukhmaksim.atlassian.net/rest/api/2/issue/createmeta"
+url = "https://klimukhmaksim.atlassian.net/rest/agile/1.0/sprint/338/issue"
 
 auth = HTTPBasicAuth(jira_email, JIRA_API_TOKEN)
 

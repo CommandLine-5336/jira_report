@@ -24,7 +24,7 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:
-          role-to-assume: arn:aws:iam::011934824661:role/GitHub-AWS-Jira-Report
+          role-to-assume: ${{ secrets.ARN }}
           role-session-name: github-actions-${{ github.run_id }}
           aws-region: us-east-1
 

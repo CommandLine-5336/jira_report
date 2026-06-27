@@ -11,6 +11,7 @@ DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
 url = "https://klimukhmaksim.atlassian.net/rest/agile/1.0/sprint/338/issue"
 
+print(JIRA_EMAIL)
 auth = HTTPBasicAuth(JIRA_EMAIL, JIRA_API_TOKEN)
 
 headers = {"Accept": "application/json"}

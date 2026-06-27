@@ -12,7 +12,7 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
-    environment: Jira_report
+#    environment: Jira_report
 
     steps:
       - uses: actions/checkout@v4

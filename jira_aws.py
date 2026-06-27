@@ -34,7 +34,7 @@ tickets = [
 
 print(tickets)
 
-REPORT_SYSTEM_PROMPT = f"""Given a list of Jira issues of a specific sprint, write a report about sprint and give an overall score to sprint.
+REPORT_SYSTEM_PROMPT = """Given a list of Jira issues of a specific sprint, write a report about sprint and give an overall score to sprint.
 Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.
 If the ticket is missing any said fields or they are not filles - in the report write the name of that ticket and what exactly it is missing.
 If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
@@ -56,8 +56,7 @@ Here`s the template for your response (json format):
 }
 Do not write any additional text, please give me a responce that contains only json.
 
-Here are the sprint tickets:
-{json.dumps(tickets, ensure_ascii=False, indent=2)}"""
+Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 
 client = boto3.client("bedrock-runtime", region_name="us-east-1")
 response = client.invoke_model(

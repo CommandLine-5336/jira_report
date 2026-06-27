@@ -5,19 +5,19 @@ import boto3
 from discord_webhook import DiscordWebhook
 import os
 
-JIRA_EMAIL = os.environ["JIRA_EMAIL"]
+jira_email = os.environ["JIRA_EMAIL"]
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 
 url = "https://klimukhmaksim.atlassian.net/rest/agile/1.0/sprint/338/issue"
 
-print(JIRA_EMAIL, "email")
-auth = HTTPBasicAuth(JIRA_EMAIL, JIRA_API_TOKEN)
+print(jira_email, "email")
+auth = HTTPBasicAuth(jira_email, JIRA_API_TOKEN)
 
 headers = {"Accept": "application/json"}
 
 response = requests.get(url,headers = headers,auth = auth,)
-print(JIRA_EMAIL)
+print(jira_email)
 response.raise_for_status()
 issues = response.json().get("issues", [])
 

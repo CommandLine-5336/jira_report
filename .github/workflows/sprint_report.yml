@@ -22,7 +22,7 @@ jobs:
 
       - run: pip install requests boto3 discord_webhook
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::011934824661:role/GitHub-AWS-Jira-Report
           role-session-name: github-actions-${{ github.run_id }}

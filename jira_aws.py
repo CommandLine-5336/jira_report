@@ -60,13 +60,12 @@ Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, ind
 
 client = boto3.client("bedrock-runtime", region_name="us-east-1")
 response = client.invoke_model(
-    modelId="amazon.nova-lite-v1:0",
+    modelId="ai21.jamba-1-5-mini-v1:0",
     contentType="application/json",
     accept="application/json",
     body=json.dumps({
         "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
-        "max_tokens": 1000,
-        "anthropic_version": "bedrock-2023-05-31",
+        "max_tokens": 1000
     }),
 )
 report = json.loads(response["body"].read())["content"][0]["text"]

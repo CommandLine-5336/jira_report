@@ -16,7 +16,7 @@ auth = HTTPBasicAuth(JIRA_EMAIL, JIRA_API_TOKEN)
 headers = {"Accept": "application/json"}
 
 response = requests.get(url,headers = headers,auth = auth,)
-
+print(JIRA_EMAIL)
 response.raise_for_status()
 issues = response.json().get("issues", [])
 

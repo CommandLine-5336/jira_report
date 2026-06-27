@@ -1,4 +1,5 @@
 import requests
+from pandas.conftest import any_signed_int_ea_dtype
 from requests.auth import HTTPBasicAuth
 import json
 import boto3
@@ -34,32 +35,43 @@ tickets = [
 
 print(tickets)
 
-# REPORT_SYSTEM_PROMPT = f"""Given a list of Jira issues, write a report about sprint and give an overall score to situation with tickets.
-# Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.
-# If the ticket is missing any said fields or they are not filles - in the report write the name of that ticket and what exactly it is missing.
-# If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
-# Then calculate score based on the review (10 points is maximum, every ticket that doesnt have one of necessary fields filled gives fine of -0.2 points, every blocked ticket -1 point, substract the summary of all fines from maximum score).
-# Acceptance criteria = customfield_10312
-# Story points = customfield_10016
-# Blocked - is status of task.
-#
-# Write your response as a Discord message, start with the overall score, then list ticket issues (include the name of the ticket and description of what`s wrong with it), then give a brief summary.
-#
-# Here are the sprint tickets:
-# {json.dumps(tickets, ensure_ascii=False, indent=2)}"""
-#
-# client = boto3.client("bedrock-runtime", region_name="us-east-1")
-# response = client.invoke_model(
-#     modelId="amazon.nova-lite-v1:0",
-#     contentType="application/json",
-#     accept="application/json",
-#     body=json.dumps({
-#         "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
-#         "max_tokens": 1000,
-#         "anthropic_version": "bedrock-2023-05-31",
-#     }),
-# )
-# report = json.loads(response["body"].read())["content"][0]["text"]
-#
-webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content="tickets")
+REPORT_SYSTEM_PROMPT = f"""Given a list of Jira issues of a specific sprint, write a report about sprint and give an overall score to sprint.
+Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.
+If the ticket is missing any said fields or they are not filles - in the report write the name of that ticket and what exactly it is missing.
+If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
+Then calculate score based on the review (10 points is maximum, every ticket that doesnt have one of necessary fields filled gives fine of -0.2 points, every blocked ticket -0.2 point, substract the summary of all fines from maximum score).
+After that you can add your advice about tickets.
+Acceptance criteria = customfield_10312
+Story points = customfield_10016
+Blocked - is status of task.
+
+Here`s the template for your response (json format):
+{
+    "Overal score": "9.2/10",
+    "List": [
+        "CL-32: missing asignee, missing acceptence criteria"
+        "CL-33: missing description"
+        "Cl-43: blocked"
+    ],
+    "Advice" : "Your advice"
+}
+Do not write any additional text, please give me a responce that contains only json.
+
+Here are the sprint tickets:
+{json.dumps(tickets, ensure_ascii=False, indent=2)}"""
+
+client = boto3.client("bedrock-runtime", region_name="us-east-1")
+response = client.invoke_model(
+    modelId="amazon.nova-lite-v1:0",
+    contentType="application/json",
+    accept="application/json",
+    body=json.dumps({
+        "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
+        "max_tokens": 1000,
+        "anthropic_version": "bedrock-2023-05-31",
+    }),
+)
+report = json.loads(response["body"].read())["content"][0]["text"]
+
+webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=report)
 webhook.execute()

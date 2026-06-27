@@ -51,7 +51,7 @@ response = client.invoke_model(
     accept="application/json",
     body=json.dumps({
         "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
-        "max_tokens": 1024,
+        "max_tokens": 1000,
         "anthropic_version": "bedrock-2023-05-31",
     }),
 )

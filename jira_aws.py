@@ -4,10 +4,12 @@ import json
 import boto3
 from discord_webhook import DiscordWebhook
 import os
+import google.generativeai as genai
 
 jira_email = os.environ["JIRA_EMAIL"]
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
+GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 url = "https://api.atlassian.com/ex/jira/345580de-5587-435a-be9a-e0ee24a2733b/rest/agile/1.0/sprint/338/issue"
 
@@ -44,31 +46,25 @@ Acceptance criteria = customfield_10312
 Story points = customfield_10016
 Blocked - is status of task.
 
-Here`s the template for your response (json format):
-{
-    "Overal score": "9.2/10",
-    "List": [
-        "CL-32: missing asignee, missing acceptence criteria"
-        "CL-33: missing description"
-        "Cl-43: blocked"
-    ],
-    "Advice" : "Your advice"
+Here`s the template for your response:
+Overall score: 9.2/10
+CL-32: missing asignee, missing acceptence criteria
+CL-33: missing description
+Cl-43: blocked
+Advice: Your advice
 }
-Do not write any additional text, please give me a responce that contains only json.
 
 Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 
-client = boto3.client("bedrock-runtime", region_name="us-east-1")
-response = client.invoke_model(
-    modelId="ai21.jamba-1-5-mini-v1:0",
-    contentType="application/json",
-    accept="application/json",
-    body=json.dumps({
-        "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
-        "max_tokens": 1000
-    }),
-)
-report = json.loads(response["body"].read())["content"][0]["text"]
 
-webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=report)
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+config = genai.GenerationConfig(
+    temperature=0.6,
+    top_p=0.9,
+    max_output_tokens=1024
+)
+model = genai.GenerativeModel("gemini-2.0-flash")
+response = model.generate_content(REPORT_SYSTEM_PROMPT)
+
+webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=response.text)
 webhook.execute()

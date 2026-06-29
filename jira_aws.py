@@ -4,7 +4,7 @@ import json
 import boto3
 from discord_webhook import DiscordWebhook
 import os
-import google.generativeai as genai
+import google.genai as genai
 
 jira_email = os.environ["JIRA_EMAIL"]
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
@@ -63,7 +63,7 @@ config = genai.GenerationConfig(
     top_p=0.9,
     max_output_tokens=1024
 )
-model = genai.GenerativeModel("gemini-2.0-flash")
+model = genai.GenerativeModel("gemini-1.5-pro")
 response = model.generate_content(REPORT_SYSTEM_PROMPT)
 
 webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=response.text)

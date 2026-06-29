@@ -1,10 +1,10 @@
 import requests
 from requests.auth import HTTPBasicAuth
 import json
-import boto3
 from discord_webhook import DiscordWebhook
 import os
-import google.genai as genai
+from google import genai
+from google.genai import types
 
 jira_email = os.environ["JIRA_EMAIL"]
 JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
@@ -56,15 +56,18 @@ Advice: Your advice
 
 Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 
+client = genai.Client(api_key=GEMINI_API_KEY)
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
-config = genai.GenerationConfig(
-    temperature=0.6,
-    top_p=0.9,
-    max_output_tokens=1024
-)
-model = genai.GenerativeModel("gemini-1.5-pro")
-response = model.generate_content(REPORT_SYSTEM_PROMPT)
+
+response = client.models.generate_content(
+        model='gemini-1.5-pro',
+        contents=REPORT_SYSTEM_PROMPT,
+        config=types.GenerateContentConfig(
+            temperature=0.6,
+            top_p=0.9,
+            max_output_tokens=1024,
+        )
+    )
 
 webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=response.text)
 webhook.execute()

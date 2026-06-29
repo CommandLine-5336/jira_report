@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests boto3 discord_webhook google-genai
+      - run: pip install requests discord_webhook google-genai
 
       - uses: aws-actions/configure-aws-credentials@v6
         with:

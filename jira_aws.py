@@ -60,29 +60,29 @@ Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, ind
 
 client = boto3.client("bedrock-runtime", region_name="us-east-1")
 
-# response = client.invoke_model(
-#     modelId="amazon.nova-2-lite-v1:0",
-#     contentType="application/json",
-#     accept="application/json",
-#     body=json.dumps({
-#         "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
-#         "max_tokens": 1000
-#     }),
-# )
-# report = json.loads(response["body"].read())["content"][0]["text"]
-
-response = client.converse(
+response = client.invoke_model(
     modelId="amazon.nova-2-lite-v1:0",
-    system=[{"text": "You are an automated analytical system. You must respond ONLY with valid json. Do not include any greetings, explanations, markdowns or additional text."}],
-    messages=[{
-            "role": "user",
-            "content": [{"text": REPORT_SYSTEM_PROMPT}]
-    }],
-    inferenceConfig={
-        "maxTokens": 1000,
-        "temperature": 0.5
-    }
+    contentType="application/json",
+    accept="application/json",
+    body=json.dumps({
+        "messages": [{"role": "user", "content": REPORT_SYSTEM_PROMPT}],
+        "max_tokens": 1000
+    }),
 )
+report = json.loads(response["body"].read())["content"][0]["text"]
+
+# response = client.converse(
+#     modelId="amazon.nova-2-lite-v1:0",
+#     system=[{"text": "You are an automated analytical system. You must respond ONLY with valid json. Do not include any greetings, explanations, markdowns or additional text."}],
+#     messages=[{
+#             "role": "user",
+#             "content": [{"text": REPORT_SYSTEM_PROMPT}]
+#     }],
+#     inferenceConfig={
+#         "maxTokens": 1000,
+#         "temperature": 0.5
+#     }
+# )
 
 report = response["output"]["message"]["content"][0]["text"]
 res = f"```json\n{report}\n```"

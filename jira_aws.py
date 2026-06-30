@@ -45,10 +45,11 @@ After that you can add your advice about tickets.
 Blocked - is status of task.
 
 Here`s the template for your response:
-Overall score: 9.2/10
-CL-32: missing asignee, missing acceptence criteria
-CL-33: missing description
-Cl-43: blocked
+Overall score: _/10
+CL-_: missing asignee, missing acceptence criteria
+CL-_: missing description
+Cl-_: blocked
+CL-_: missing description, missing story points
 CL-_:...
 ...
 Advice: Your advice
@@ -62,9 +63,8 @@ response = client.models.generate_content(
         model='gemini-2.5-flash',
         contents=REPORT_SYSTEM_PROMPT,
         config=types.GenerateContentConfig(
-            temperature=0.6,
+            temperature=0.7,
             top_p=0.9,
-            max_output_tokens=1024,
         )
     )
 

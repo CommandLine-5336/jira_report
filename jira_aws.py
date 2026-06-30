@@ -36,23 +36,32 @@ tickets = [
 
 print(tickets)
 
-REPORT_SYSTEM_PROMPT = """Given a list of Jira issues of a specific sprint, write a report about sprint and give an overall score to sprint.
-Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.
-If the ticket is missing any said fields or they are not filled - in the report write the name of that ticket and what exactly it is missing. Please write a list of all tickets that are incomplete (are missing any of the fields or the field value is none).
-If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
-Calculate score based on the review (10 points is maximum, every ticket that doesnt have one of necessary fields filled gets fine of -0.2 points, every blocked ticket -0.2 point, substract the summary of all fines from maximum score).
-After that you can add your advice about tickets.
-Blocked - is status of task.
-
+REPORT_SYSTEM_PROMPT = """You are an expert project manager and analyst. Your task is to evaluate a sprint's Jira tickets, identify all flaws, calculate sprint quality score and write a detailed report which includes said score and list of all tickets with flaws.
+Criterias for evaluation:
+You have to check every single ticket in the provided list. Do not skip or leave out any ticket that is incomplete or blocked.
+Ticket is considered incomplete if any of these fields are missing or their value is false, none or empty: summary, description, assignee, acceptance_criteria, story_points.
+Ticket is blocked if its status field value is "Blocked".
+You must list every single incomplete or blocked ticket with the exact issues it has.
+Scoring starts at 10.0 points maximum, then:
+substract -0.2 points for every ticket that has at least one missing or empty field (regardless of how many fields are missing in that specific ticket),
+substract -0.2 points for every ticket that is blocked,
+You must respond with a text report matching the template below, do not use json formatting or any additional text apart from whats written in the template.
 Here`s the template for your response:
-Overall score: _/10
-CL-_: missing asignee, missing acceptence criteria
-CL-_: missing description
-Cl-_: blocked
-CL-_: missing description, missing story points
-CL-_:...
-...
-Advice: Your advice
+Overall Sprint Score: [Score]/10
+Total tickets: [X]
+Incomplete tickets: [Y] (fine: -[Y * 0.2] points)
+Blocked tickets: [Z] (fine: -[Z * 0.2] points)
+Total fines: -[C] points
+Final Calculation: 10.0 - [C] = [Score]
+
+List of tickets with issues:
+CL-32: missing assignee, missing acceptance criteria
+CL-33: missing description
+CL-43: blocked
+[List all other incomplete or blocked tickets here in the same format]
+
+Advice: [Provide advice for the team to improve workflow.]
+
 
 Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 

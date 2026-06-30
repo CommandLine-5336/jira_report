@@ -42,8 +42,6 @@ If the ticket is missing any said fields or they are not filled - in the report 
 If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
 Then calculate score based on the review (10 points is maximum, every ticket that doesnt have one of necessary fields filled gives fine of -0.2 points, every blocked ticket -0.2 point, substract the summary of all fines from maximum score).
 After that you can add your advice about tickets.
-Acceptance criteria = customfield_10312
-Story points = customfield_10016
 Blocked - is status of task.
 
 Here`s the template for your response:

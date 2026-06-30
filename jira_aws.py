@@ -75,6 +75,8 @@ response = client.models.generate_content(
         )
     )
 
+print(response.text)
+
 def responce_to_discord(text):
     messages = []
     curr_m = ""

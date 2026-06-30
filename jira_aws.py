@@ -64,21 +64,42 @@ Advice: [Provide advice for the team to improve workflow.]
 
 Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+# client = genai.Client(api_key=GEMINI_API_KEY)
+#
+# response = client.models.generate_content(
+#         model='gemini-2.5-flash',
+#         contents=REPORT_SYSTEM_PROMPT,
+#         config=types.GenerateContentConfig(
+#             temperature=0.7,
+#             top_p=0.9,
+#         )
+#     )
 
-response = client.models.generate_content(
-        model='gemini-2.5-flash',
-        contents=REPORT_SYSTEM_PROMPT,
-        config=types.GenerateContentConfig(
-            temperature=0.7,
-            top_p=0.9,
-        )
-    )
+response =("rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
+           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
+           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
+           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           )
 
 def responce_to_discord(text):
     messages = []
     curr_m = ""
-    for line in text.splitlines():
+    for line in text.split("\n"):
         if len(line) + len(curr_m) > 1900:
             messages.append(curr_m)
             curr_m = line

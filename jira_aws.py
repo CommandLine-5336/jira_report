@@ -92,4 +92,4 @@ def responce_to_discord(text):
         webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=m)
         webhook.execute()
 
-responce_to_discord(response)
+responce_to_discord(response.text)

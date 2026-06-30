@@ -75,26 +75,7 @@ Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, ind
 #         )
 #     )
 
-response =("rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
-           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
-           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
-           "rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire""rlgkineugtvisyuferinfurenfvncuyfireygiyreiugyreiuyreyfudygreufijreire"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-           )
+response = REPORT_SYSTEM_PROMPT
 
 def responce_to_discord(text):
     messages = []

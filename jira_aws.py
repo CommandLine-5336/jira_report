@@ -38,7 +38,7 @@ print(tickets)
 
 REPORT_SYSTEM_PROMPT = """Given a list of Jira issues of a specific sprint, write a report about sprint and give an overall score to sprint.
 Criterias to evaluate jira project: check if every ticket has summary, description, asignee, acceptence criteria and story points and if there are any blocked tickets.
-If the ticket is missing any said fields or they are not filled - in the report write the name of that ticket and what exactly it is missing. Please write a list of all tickets that are incomplete (are missing any of the fields or their value are none).
+If the ticket is missing any said fields or they are not filled - in the report write the name of that ticket and what exactly it is missing. Please write a list of all tickets that are incomplete (are missing any of the fields or the field value is none).
 If there are any blocked tickets - write the name of the ticket in report and mark it as blocked.
 Then calculate score based on the review (10 points is maximum, every ticket that doesnt have one of necessary fields filled gives fine of -0.2 points, every blocked ticket -0.2 point, substract the summary of all fines from maximum score).
 After that you can add your advice about tickets.

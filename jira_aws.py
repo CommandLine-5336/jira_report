@@ -1,9 +1,7 @@
 import requests
 from requests.auth import HTTPBasicAuth
 import json
-import boto3
 from discord_webhook import DiscordWebhook
-import os
 import os
 from google import genai
 from google.genai import types

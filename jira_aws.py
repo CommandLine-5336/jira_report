@@ -62,11 +62,9 @@ CL-43: blocked
 
 Advice: [Provide advice for the team to improve workflow.]
 
-
 Here are the sprint tickets: %s""" % json.dumps(tickets, ensure_ascii=False, indent=2)
 
 client = genai.Client(api_key=GEMINI_API_KEY)
-
 
 response = client.models.generate_content(
         model='gemini-2.5-flash',
@@ -77,5 +75,21 @@ response = client.models.generate_content(
         )
     )
 
-webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=response.text)
-webhook.execute()
+def responce_to_discord(text):
+    messages = []
+    curr_m = ""
+    for line in text.splitlines():
+        if len(line) + len(curr_m) > 1900:
+            messages.append(curr_m)
+            curr_m = line
+        else:
+            if curr_m:
+                curr_m += "\n" + line
+            else:
+                curr_m = line
+
+    for m in messages:
+        webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=m)
+        webhook.execute()
+
+responce_to_discord(response)

@@ -36,12 +36,12 @@ tickets = [
 
 print(tickets)
 
-REPORT_SYSTEM_PROMPT = """You are an expert project manager and analyst. Your task is to evaluate a sprint's Jira tickets, identify all flaws, calculate sprint quality score and write a detailed report which includes said score and list of all tickets with flaws.
+REPORT_SYSTEM_PROMPT = """You are an expert project manager and analyst. Your task is to evaluate a sprint's Jira tickets, identify all flaws, calculate sprint quality score and write a detailed report which includes said score and list of all tickets with flaws (and asignee if the ticket has one).
 Criterias for evaluation:
 You have to check every single ticket in the provided list. Do not skip or leave out any ticket that is incomplete or blocked.
 Ticket is considered incomplete if any of these fields are missing or their value is false, none or empty: summary, description, assignee, acceptance_criteria, story_points.
 Ticket is blocked if its status field value is "Blocked".
-You must list every single incomplete or blocked ticket with the exact issues it has.
+You must list every single incomplete or blocked ticket with the exact issues it has and its asignee(if there is one).
 Scoring starts at 10.0 points maximum, then:
 substract -0.2 points for every ticket that has at least one missing or empty field (regardless of how many fields are missing in that specific ticket),
 substract -0.2 points for every ticket that is blocked,
@@ -56,8 +56,8 @@ Final Calculation: 10.0 - [C] = [Score]
 
 List of tickets with issues:
 CL-32: missing assignee, missing acceptance criteria
-CL-33: missing description
-CL-43: blocked
+CL-33: missing description; asignee: BozhenaOliinyk
+CL-43: blocked; asignee: BozhenaOliinyk
 [List all other incomplete or blocked tickets here in the same format]
 
 Advice: [Provide advice for the team to improve workflow.]

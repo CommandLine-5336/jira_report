@@ -26,7 +26,7 @@ tickets = [
         "key": i["key"],
         "summary": i["fields"].get("summary"),
         "description": bool(i["fields"].get("description")),
-        "assignee": bool(i["fields"].get("assignee")),
+        "assignee": i["fields"].get("assignee"),
         "status": i["fields"].get("status", {}).get("name"),
         "acceptance_criteria": bool(i["fields"].get("customfield_10312")),
         "story_points": i["fields"].get("customfield_10016"),
@@ -58,7 +58,7 @@ List of tickets with issues:
 CL-32: missing assignee, missing acceptance criteria
 CL-33: missing description; asignee: BozhenaOliinyk
 CL-43: blocked; asignee: BozhenaOliinyk
-[List all other incomplete or blocked tickets here in the same format. If a ticket has an assignee, you must append "; assignee: [Name]" to the end of its line, exactly as shown in the CL-33 and CL-43 examples.]
+[List all other incomplete or blocked tickets here following the exact same format. If a ticket has an assignee, you must append "; assignee: [Name]" to the end of its line, exactly as shown in the CL-33 and CL-43 examples.]
 
 Advice: [Provide advice for the team to improve workflow.]
 

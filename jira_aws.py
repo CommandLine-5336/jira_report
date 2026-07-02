@@ -58,7 +58,7 @@ List of tickets with issues:
 CL-32: missing assignee, missing acceptance criteria
 CL-33: missing description; asignee: BozhenaOliinyk
 CL-43: blocked; asignee: BozhenaOliinyk
-[List all other incomplete or blocked tickets here in the same format. CRITICAL: If a ticket has an assignee, you MUST append "; assignee: [Name]" to the end of its line, exactly as shown in the CL-33 and CL-43 examples.]
+[List all other incomplete or blocked tickets here in the same format. If a ticket has an assignee, you must append "; assignee: [Name]" to the end of its line, exactly as shown in the CL-33 and CL-43 examples.]
 
 Advice: [Provide advice for the team to improve workflow.]
 

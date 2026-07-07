@@ -2,7 +2,7 @@ name: Daily sprint report from Jira
 
 on:
   schedule:
-    - cron: "17 7 * * 1-5"
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:

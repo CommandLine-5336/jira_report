@@ -11,7 +11,7 @@ JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-url = "https://api.atlassian.com/ex/jira/4048fd1c-6a59-4eb6-b98c-77d615b9371d/rest/agile/1.0/sprint/3/issue"
+url = "https://api.atlassian.com/ex/jira/d3b95343-4e6d-4005-b2fa-b0c8bb091c02/rest/agile/1.0/sprint/3/issue"
 
 auth = HTTPBasicAuth(jira_email, JIRA_API_TOKEN)
 

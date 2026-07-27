@@ -11,7 +11,7 @@ JIRA_API_TOKEN = os.environ["JIRA_API_TOKEN"]
 DISCORD_WEBHOOK = os.environ["DISCORD_WEBHOOK"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-url = "https://api.atlassian.com/ex/jira/d3b95343-4e6d-4005-b2fa-b0c8bb091c02/rest/agile/1.0/sprint/36/issue"
+url = "https://api.atlassian.com/ex/jira/d3b95343-4e6d-4005-b2fa-b0c8bb091c02/rest/agile/1.0/sprint/3/issue"
 
 auth = HTTPBasicAuth(jira_email, JIRA_API_TOKEN)
 
@@ -28,7 +28,6 @@ tickets = [
         "description": bool(i["fields"].get("description")),
         "assignee": i["fields"].get("assignee"),
         "status": i["fields"].get("status", {}).get("name"),
-        "acceptance_criteria": bool(i["fields"].get("customfield_10312")),
         "story_points": i["fields"].get("customfield_10016"),
     }
     for i in issues
@@ -39,7 +38,7 @@ print(tickets)
 REPORT_SYSTEM_PROMPT = """You are an expert project manager and analyst. Your task is to evaluate a sprint's Jira tickets, identify all flaws, calculate sprint quality score and write a detailed report which includes said score and list of all tickets with flaws (and asignee if the ticket has one).
 Criterias for evaluation:
 You have to check every single ticket in the provided list. Do not skip or leave out any ticket that is incomplete or blocked.
-Ticket is considered incomplete if any of these fields are missing or their value is false, none or empty: summary, description, assignee, acceptance_criteria, story_points.
+Ticket is considered incomplete if any of these fields are missing or their value is false, none or empty: summary, description, assignee, story_points.
 Ticket is blocked if its status field value is "Blocked".
 You must list every single incomplete or blocked ticket with the exact issues it has and its asignee(if there is one).
 Scoring starts at 10.0 points maximum, then:
@@ -55,7 +54,7 @@ Total fines: -[C] points
 Final Calculation: 10.0 - [C] = [Score]
 
 List of tickets with issues:
-CL-32: missing assignee, missing acceptance criteria
+CL-32: missing assignee
 CL-33: missing description; asignee: BozhenaOliinyk
 CL-43: blocked; asignee: BozhenaOliinyk
 [List all other incomplete or blocked tickets here following the exact same format. If a ticket has an assignee, you must append "; assignee: [Name]" to the end of its line, exactly as shown in the CL-33 and CL-43 examples.]

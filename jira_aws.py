@@ -88,6 +88,9 @@ def responce_to_discord(text):
                 curr_m += "\n" + line
             else:
                 curr_m = line
+                
+    if curr_m:
+        messages.append(curr_m)
 
     for m in messages:
         webhook = DiscordWebhook(url=DISCORD_WEBHOOK, content=m)
